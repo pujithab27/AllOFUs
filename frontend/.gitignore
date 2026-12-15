@@ -7,3 +7,5 @@ out/
 coverage/
 public/voice/
 dist/
+
+dist-demo/

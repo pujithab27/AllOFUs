@@ -8,10 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs tests/demo.test.mjs",
     "test:exchange:live": "node scripts/test-exchange-live.cjs",
     "test:tabs:live": "node scripts/test-tab-sessions-live.mjs",
-    "test:routes:live": "node scripts/test-routes-live.mjs"
+    "test:routes:live": "node scripts/test-routes-live.mjs",
+    "build:demo": "vite build demo --outDir ../dist-demo --emptyOutDir"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.2.0",

@@ -1,5 +1,7 @@
 # AllOFUs
 
+[![Verify](https://github.com/pujithab27/AllOFUs/actions/workflows/verify.yml/badge.svg?branch=BOLISETTY-PUJITHA)](https://github.com/pujithab27/AllOFUs/actions/workflows/verify.yml)
+
 A donation management application connecting donors and NGOs, with administrator account review and delivery tracking.
 
 ## Features
@@ -127,3 +129,37 @@ For production, serve `frontend/dist` with an SPA fallback to `index.html` and r
 - [Backend API and configuration](backend/README.md)
 - [Frontend architecture and routes](frontend/README.md)
 - [Database model and schema](db/README.md)
+
+## Interactive résumé demo
+
+[Try the donation walkthrough](https://preview-wvhl--allofus-demo.amplify.app)
+
+The walkthrough uses fictional data and simulates four steps: reserve a donation, schedule pickup, confirm receipt and view completed impact. It doesn't create accounts, collect contact details, upload receipts or call Gemini.
+
+To run it locally, install frontend dependencies and use:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run build:demo
+npm.cmd run dev -- --host 127.0.0.1 --port 5175
+```
+
+Open `http://127.0.0.1:5175/demo/`. The simulated impact logic is shared with the main frontend.
+
+## Automated verification
+
+The frontend test suite covers workflows, API behavior, accessibility and the walkthrough's impact calculations. Run `npm.cmd test` and `npm.cmd run build` from `frontend`.
+
+For the Django API, install `backend/requirements-lock.txt`, then run `python manage.py check` and `python manage.py test donations --noinput` from `backend`. Gemini-dependent features need an API key and provider quota. A hosted walkthrough doesn't connect to Django or expose donor data.
+
+
+## Try the live demo
+
+[Open the AllOFUs donation walkthrough](https://preview-wvhl--allofus-demo.amplify.app)
+
+The walkthrough uses fictional data to show the donor to NGO handover. The app displays its layout on phones and desktop and responds as a donation moves from reservation to confirmed receipt.
+
+## About the project
+
+AllOFUs was built as a team internship project. The repository tracks the implementation, tests and team contributions. Check the Git history before attributing any individual contribution.
