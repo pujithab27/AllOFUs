@@ -1,9 +1,8 @@
-"use client";
 import { VoiceInput, VoiceTextarea } from "../VoiceField";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Icon from "../Icon";
 import PhotoInput from "./PhotoInput";
 import DonationSteps from "./DonationSteps";
@@ -15,8 +14,8 @@ import { createItemDonation, updateItemDonation, analyseDonationPhoto, request }
 import { donationMatchesHref, openRequestItems, donationSpeechFields, quantityLabel } from "../../lib/itemExchange";
 
 export default function ItemDonationForm({ data, session }) {
-  const router = useRouter();
-  const params = useSearchParams();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
   const itemParam = params.get("item"), requestParam = params.get("request");
   const editId = params.get("edit");
   const catalog = data.itemCatalog || [];
@@ -116,7 +115,7 @@ export default function ItemDonationForm({ data, session }) {
     try {
       if (!clientId.current) clientId.current = crypto.randomUUID();
       const result = editing ? await updateItemDonation(editing.id, {...fields, version: editing.version}) : await createItemDonation({...fields, clientId: clientId.current});
-      router.push(editing ? "/dashboard/donor/items" : donationMatchesHref(result.id, requestParam));
+      navigate(editing ? "/dashboard/donor/items" : donationMatchesHref(result.id, requestParam));
     } catch (issue) { setError(issue.message); submitting.current = false; setBusy(false); }
   }
   return <div className="donation-flow">
@@ -124,7 +123,7 @@ export default function ItemDonationForm({ data, session }) {
     <section className="exchange-panel donation-compose">
       <div className="exchange-panel-head"><span className="exchange-icon"><Icon name="heart" size={24}/></span><div><h2>{editId ? "Edit your donation" : "What would you like to give?"}</h2><p>Add your item, quantity, and pickup address.</p></div></div>
       {loadingEdit && <p role="status">Loading donation…</p>}
-      {editId && !loadingEdit && !editing && <><Notice error>{error}</Notice><Link href="/dashboard/donor/items">Back to your donations</Link></>}
+      {editId && !loadingEdit && !editing && <><Notice error>{error}</Notice><Link to="/dashboard/donor/items">Back to your donations</Link></>}
       {(!editId || editing) && <form onSubmit={save}><fieldset disabled={busy || loadingEdit} className="exchange-fields">
         {requestParam && <Notice>{requestedItem ? <><strong>For {selectedRequest.ngoName}</strong><p>{selectedRequest.title} · {quantityLabel(requestedItem.remaining ?? requestedItem.quantity, requestedItem.unit)} of {requestedItem.name} needed in {selectedRequest.deliveryCity}.</p><small>You’ll confirm this NGO in the next step.</small></> : <><strong>This request is unavailable for the selected item.</strong><p>You can still find another NGO that needs your donation.</p></>}</Notice>}
 
@@ -183,7 +182,7 @@ export default function ItemDonationForm({ data, session }) {
 
         {item && Number(fields.quantity) > 0 && <p className="donation-summary" role="status"><Icon name="box" size={18}/><span><strong>{quantityLabel(fields.quantity, item.unit)} of {item.name}</strong>{fields.city.trim() && <> · {fields.city.trim()}</>}</span></p>}
         {error && <Notice error>{error}</Notice>}
-        <div className="exchange-form-footer"><p>{reading ? "Preparing your photo…" : analysing ? "Checking your photo…" : listening ? "Finish voice input to continue." : editing ? "Review your changes before saving." : "Next: choose an NGO, then arrange pickup."}</p><button className="btn btn-primary" disabled={reading || listening || analysing || !catalog.length}>{busy ? "Saving donation…" : editing ? "Save changes" : "Find NGOs"}<Icon name="arrow" size={17}/></button>{editing && <Link href="/dashboard/donor/items">Cancel edit</Link>}</div>
+        <div className="exchange-form-footer"><p>{reading ? "Preparing your photo…" : analysing ? "Checking your photo…" : listening ? "Finish voice input to continue." : editing ? "Review your changes before saving." : "Next: choose an NGO, then arrange pickup."}</p><button className="btn btn-primary" disabled={reading || listening || analysing || !catalog.length}>{busy ? "Saving donation…" : editing ? "Save changes" : "Find NGOs"}<Icon name="arrow" size={17}/></button>{editing && <Link to="/dashboard/donor/items">Cancel edit</Link>}</div>
         {!editing && <small className="donation-save-note">Your offer is saved when you continue. You choose the NGO before any items are reserved.</small>}
       </fieldset></form>}
     </section>

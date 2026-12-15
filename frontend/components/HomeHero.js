@@ -1,7 +1,5 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Icon from "./Icon";
 
 const quotes = [
@@ -46,7 +44,7 @@ export default function HomeHero() {
 
   return (
     <section ref={hero} className="sky-hero" aria-labelledby="hero-title">
-      <Image className="sky-hero-image" src="/images/community-sky.png" alt="Illustrative AI-generated scene of volunteers sharing books and clothing beside a lake" fill sizes="100vw" preload />
+      <img className="sky-hero-image" src="/images/community-sky.png" alt="Illustrative AI-generated scene of volunteers sharing books and clothing beside a lake" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} sizes="100vw" fetchPriority="high" />
       <div className="sky-hero-wash" aria-hidden="true" />
       <div className="hero-light-pass" aria-hidden="true" />
       <div className="sky-hero-copy container">
@@ -54,8 +52,8 @@ export default function HomeHero() {
         <h1 id="hero-title" className="hero-quote-heading" aria-live="off">{quotes.map((quote, index) => <span key={quote.tagline} className={`hero-quote-slide${index === current ? " is-active" : ""}`} aria-hidden={index !== current} style={{ "--quote-accent": quote.color }}><span className="hero-title-line"><span>{quote.lines[0]}{" "}</span></span><span className="hero-title-line"><span>{quote.lines[1]}</span></span></span>)}</h1>
         <p>Connect what you can give with a community that needs it.<br className="desktop-break" /> A shared meal, a new chapter, a brighter tomorrow.</p>
         <div className="hero-actions">
-          <Link href="/ngos" className="round-link">Find an NGO <span><Icon name="diagonal" size={19} /></span></Link>
-          <Link href="/how-it-works" className="hero-secondary">How it works <Icon name="arrow" size={18} /></Link>
+          <Link to="/ngos" className="round-link">Find an NGO <span><Icon name="diagonal" size={19} /></span></Link>
+          <Link to="/how-it-works" className="hero-secondary">How it works <Icon name="arrow" size={18} /></Link>
         </div>
         <div className="hero-quote-controls" role="group" aria-label="Hero messages">
           {quotes.map((quote, index) => <button key={quote.tagline} type="button" className="hero-quote-dot" aria-label={`Show message ${index + 1}: ${quote.lines.join(" ")}`} aria-pressed={current === index} onClick={() => { setCurrent(index); setPlaying(false); }}><span aria-hidden="true" /></button>)}

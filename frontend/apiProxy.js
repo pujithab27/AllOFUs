@@ -1,10 +1,7 @@
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
-
 const MAX_BODY_BYTES = 2_500_000;
 
-async function proxy(request, context) {
-  const { path } = await context.params;
+export async function proxy(request, origin) {
+  const path = new URL(request.url).pathname.slice(5).split("/").filter(Boolean).map(decodeURIComponent);
   if (path.some((part) => [".", ".."].includes(part) || /[/\\]/.test(part))) {
     return Response.json({ detail: "Invalid API path." }, { status: 400 });
   }
@@ -27,7 +24,7 @@ async function proxy(request, context) {
     body = Buffer.concat(chunks);
   }
   try {
-    const backend = (process.env.DJANGO_API_ORIGIN || "http://127.0.0.1:8000").replace(/\/$/, "");
+    const backend = (origin || process.env.DJANGO_API_ORIGIN || "http://127.0.0.1:8000").replace(/\/$/, "");
     const target = `${backend}/api/${path.map(encodeURIComponent).join("/")}/${new URL(request.url).search}`;
     // Django's development WSGI server can close an idle connection while the
     // built-in rewrite proxy reuses it. A fresh upstream connection avoids that
@@ -43,7 +40,7 @@ async function proxy(request, context) {
     }
     for (const cookie of upstream.headers.getSetCookie()) responseHeaders.append("Set-Cookie", cookie);
     // Finish reading inside the try block: a Django reload/disconnect during
-    // the body must produce a retryable response, not a broken Next.js stream.
+    // the body must produce a retryable response, not a broken response stream.
     const payload = [204, 205, 304].includes(upstream.status) ? null : await upstream.arrayBuffer();
     return new Response(payload, { status: upstream.status, headers: responseHeaders });
   } catch {
@@ -51,4 +48,29 @@ async function proxy(request, context) {
   }
 }
 
-export { proxy as GET, proxy as POST, proxy as PATCH, proxy as DELETE };
+
+export function djangoApi(origin) {
+  return (server) => {
+    server.middlewares.use(async (req, res, next) => {
+      if (!req.url.startsWith("/api/")) return next();
+      try {
+        const request = new Request("http://localhost" + req.url, {
+          method: req.method, headers: req.headers,
+          body: ["GET", "HEAD"].includes(req.method) ? undefined : req,
+          duplex: "half",
+        });
+        const response = await proxy(request, origin);
+        res.statusCode = response.status;
+        response.headers.forEach((value, name) => {
+          if (name !== "set-cookie") res.setHeader(name, value);
+        });
+        const cookies = response.headers.getSetCookie();
+        if (cookies.length) res.setHeader("Set-Cookie", cookies);
+        res.end(Buffer.from(await response.arrayBuffer()));
+      } catch {
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ detail: "Invalid API request." }));
+      }
+    });
+  };
+}

@@ -1,6 +1,6 @@
-/* Interactive DOM integration checks against the real Next.js/Django API.
+/* Interactive DOM integration checks against the real Vite/Django API.
  * First run backend/scripts/prepare_exchange_qa.py. This adds only QA records.
- * jsdom supplies the DOM; Next routing and image decoding are test adapters.
+ * jsdom supplies the DOM; React Router and image decoding are test adapters.
  * This is not a visual browser, camera, microphone, or map-tile test.
  */
 const assert = require('node:assert/strict');
@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
-const swc = require('next/dist/build/swc');
+const swc = require('@swc/core');
 const frontend = path.resolve(__dirname, '..');
 const output = path.resolve(frontend, '../output/qa-private');
 const fixture = JSON.parse(fs.readFileSync(path.join(output, 'accounts.json'), 'utf8'));
@@ -58,9 +58,12 @@ function load(filename) {
   const source = fs.readFileSync(filename, 'utf8');
   const code = swc.transformSync(source, { filename, jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'automatic' } }, target: 'es2022' }, module: { type: 'commonjs' } }).code;
   function dependency(name) {
-    if (name === 'next/navigation') return { useRouter: () => router, useSearchParams: () => route.searchParams, usePathname: () => route.pathname };
-    if (name === 'next/link') return function Link({ href, children, prefetch, scroll, replace, ...props }) { return React.createElement('a', { ...props, href }, children); };
-    if (name === 'next/image') return function Image({ fill, priority, sizes, unoptimized, ...props }) { return React.createElement('img', props); };
+    if (name === 'react-router-dom') return {
+      useNavigate: () => (url, options) => options?.replace ? router.replace(url) : router.push(url),
+      useSearchParams: () => [route.searchParams],
+      useLocation: () => route,
+      Link: ({ to, children, ...props }) => React.createElement('a', { ...props, href: to }, children),
+    };
     if (name.startsWith('.')) {
       const resolved = path.resolve(path.dirname(filename), name);
       // jsdom has no bitmap decoder/canvas. Keep PhotoInput's real event/busy/

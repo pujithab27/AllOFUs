@@ -1,6 +1,5 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Icon from "../Icon";
 import { markNotificationsRead } from "../../lib/api";
 import { EmptyState, Notice } from "../ui";
@@ -21,7 +20,7 @@ export function NotificationList({ data }) {
       const kind = item.title.toLowerCase().includes("completed") ? "completed" : item.title.toLowerCase().includes("pickup") ? "pickup" : "donation";
       return <article className={`notification-item ${item.read ? "" : "unread"}`} data-kind={kind} key={item.id}>
         <span className="exchange-icon"><Icon name={kind === "completed" ? "check" : kind === "pickup" ? "clock" : "box"} size={18}/></span>
-        <div><strong>{item.title}</strong><p>{item.message}</p><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("en-IN", {dateStyle: "medium", timeStyle: "short"})}</time><div className="notification-actions"><Link href={item.link}>View details →</Link>{!item.read && <button type="button" disabled={busy} onClick={() => read(item.id)}>Mark as read</button>}</div></div>
+        <div><strong>{item.title}</strong><p>{item.message}</p><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString("en-IN", {dateStyle: "medium", timeStyle: "short"})}</time><div className="notification-actions"><Link to={item.link}>View details →</Link>{!item.read && <button type="button" disabled={busy} onClick={() => read(item.id)}>Mark as read</button>}</div></div>
       </article>;
     })}</div>
     {!items.length && <EmptyState title="You’re all caught up">Donation and pickup updates will appear here.</EmptyState>}</>;

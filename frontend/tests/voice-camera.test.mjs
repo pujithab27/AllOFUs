@@ -12,7 +12,7 @@ Object.defineProperty(globalThis, 'navigator', { value: dom.window.navigator, co
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const React = require('react'), { act } = React;
 const { createRoot } = require('react-dom/client');
-const swc = require('next/dist/build/swc');
+const swc = require('@swc/core');
 const base = path.resolve('components');
 let root, cache, mocks, spoken, navigated;
 function load(filename) {
@@ -21,7 +21,11 @@ function load(filename) {
   if (cache.has(filename)) return cache.get(filename).exports;
   const module = {exports:{}}; cache.set(filename,module);
   const code = swc.transformSync(fs.readFileSync(filename,'utf8'), {filename,jsc:{parser:{syntax:'ecmascript',jsx:true},transform:{react:{runtime:'automatic'}},target:'es2022'},module:{type:'commonjs'}}).code;
-  const dependency = name => name.startsWith('.') ? load(path.resolve(path.dirname(filename),name)) : name === 'next/navigation' ? {useRouter:()=>({push(url){navigated.push(url);},replace(url){navigated.push(url);}}),useSearchParams:()=>new URLSearchParams()} : name === 'next/link' ? ({href,children,...props})=>React.createElement('a',{href,...props},children) : require(name);
+  const dependency = name => name.startsWith('.') ? load(path.resolve(path.dirname(filename),name)) : name === 'react-router-dom' ? {
+    useNavigate: () => url => navigated.push(url),
+    useSearchParams: () => [new URLSearchParams()],
+    Link: ({to,children,...props}) => React.createElement('a',{href:to,...props},children),
+  } : require(name);
   vm.runInThisContext(`(function(require,module,exports){${code}\n})`,{filename})(dependency,module,module.exports);
   return module.exports;
 }

@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import useAppData from "../lib/useAppData";
 import Icon from "./Icon";
 import HomeHero from "./HomeHero";
@@ -21,7 +20,7 @@ export default function HomeContent() {
       {error && <div className="container"><Notice error>{error}</Notice></div>}
       <section className="home-organizations" data-reveal>
         <div className="container">
-          <header className="horizon-section-head"><div><span className="petal-label label-white">Find the people behind the work</span><h2>Your next connection.</h2></div><Link className="text-link" href="/ngos">Search NGOs <Icon name="search" size={18} /></Link></header>
+          <header className="horizon-section-head"><div><span className="petal-label label-white">Find the people behind the work</span><h2>Your next connection.</h2></div><Link className="text-link" to="/ngos">Search NGOs <Icon name="search" size={18} /></Link></header>
           {!ready ? <LoadingCards label="Loading community organizations" /> : ngos.length ? <div className="ngo-grid">{ngos.slice(0, 3).map((ngo) => <NgoCard key={ngo.email} ngo={ngo} />)}</div> : <EmptyState title="A community taking shape.">Approved NGO profiles will appear here.</EmptyState>}
         </div>
       </section>

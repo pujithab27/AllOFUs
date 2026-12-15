@@ -1,4 +1,4 @@
-/* Original Smart Donation System direction, refined for readability and useful interaction. */
+/* Original AllOFUs direction, refined for readability and useful interaction. */
 :root { --cream: #f8f7f2; --forest: #173e32; --forest-dark: #102f27; --sage: #eaf0e6; --text: #303134; --muted: #6c6d70; --line: #e3e1dc; --orange: #c57a43; --peach: #f6e7d8; --mint: #dbe7cb; }
 .allofus-header { background: #f8f7f2f5; border-bottom: 1px solid #e0e5dc; backdrop-filter: blur(14px); }
 .header-bar .brand { color: #303134; }

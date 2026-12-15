@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef, useState } from "react";
 import LocationPicker from "./dashboard/LocationPicker";
 import Icon from "./Icon";

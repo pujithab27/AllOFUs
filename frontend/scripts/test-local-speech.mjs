@@ -3,7 +3,7 @@ import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-const origin = process.env.VOICE_TEST_ORIGIN || 'http://127.0.0.1:3011';
+const origin = process.env.VOICE_TEST_ORIGIN || 'http://127.0.0.1:5175';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 const browser = await chromium.launch({channel:'chrome',headless:true,args:[
   '--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream',

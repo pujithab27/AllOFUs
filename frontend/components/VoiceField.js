@@ -1,4 +1,3 @@
-"use client";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { beginDictation, dictationValue, speechSupported } from "../lib/speechInput";

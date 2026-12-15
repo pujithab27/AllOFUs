@@ -1,8 +1,6 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import useAppData from "../lib/useAppData";
 import {
   canDonate,
@@ -17,7 +15,7 @@ import Input from "./Input";
 import Icon from "./Icon";
 export default function CampaignDetails({ id }) {
   const { data, session, ready, error } = useAppData();
-  const router = useRouter();
+  const navigate = useNavigate();
   const [amount, setAmount] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,7 +57,7 @@ export default function CampaignDetails({ id }) {
       <div className="container section">
         <EmptyState title="This campaign is not available">
           It may be awaiting review.{" "}
-          <Link href="/campaigns" className="text-link">
+          <Link to="/campaigns" className="text-link">
             Explore other causes →
           </Link>
         </EmptyState>
@@ -77,7 +75,7 @@ export default function CampaignDetails({ id }) {
     e.preventDefault();
     if (locked.current) return;
     if (session?.role !== "donor") {
-      router.push(
+      navigate(
         `/donor/login?next=${encodeURIComponent(returnTarget())}`,
       );
       return;
@@ -95,7 +93,7 @@ export default function CampaignDetails({ id }) {
         message: fields.get("message"),
         transactionId: transaction.current,
       });
-      router.push(`/donations/${receipt}`);
+      navigate(`/donations/${receipt}`);
     } catch (err) {
       setMessage(err.message);
       setBusy(false);
@@ -104,7 +102,7 @@ export default function CampaignDetails({ id }) {
   }
   async function save() {
     if (session?.role !== "donor") {
-      router.push(
+      navigate(
         `/donor/login?next=${encodeURIComponent(returnTarget())}`,
       );
       return;
@@ -126,9 +124,9 @@ export default function CampaignDetails({ id }) {
   return (
     <div className="container">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link>
+        <Link to="/">Home</Link>
         <span>/</span>
-        <Link href="/campaigns">Campaigns</Link>
+        <Link to="/campaigns">Campaigns</Link>
         <span>/</span>
         <span>{campaign.category}</span>
       </nav>
@@ -137,7 +135,7 @@ export default function CampaignDetails({ id }) {
           <Badge>{campaign.category}</Badge>
           <h1>{campaign.title}</h1>
           <div className="detail-subtitle">
-            <Link href={`/ngos/${encodeURIComponent(org.email)}`}>
+            <Link to={`/ngos/${encodeURIComponent(org.email)}`}>
               <Icon name="shield" size={15} /> {campaign.ngo}
             </Link>
             <span>
@@ -193,7 +191,7 @@ export default function CampaignDetails({ id }) {
               Registration: {org.registrationNumber} · Account approved
             </p>
             <Link
-              href={`/ngos/${encodeURIComponent(org.email)}`}
+              to={`/ngos/${encodeURIComponent(org.email)}`}
               className="text-link"
               style={{ marginTop: 18 }}
             >
@@ -296,7 +294,7 @@ export default function CampaignDetails({ id }) {
                 ? "This campaign has reached its goal. Thank you for being part of the journey."
                 : "Contributions open during the campaign dates shown in the story."}
               <br />
-              <Link href="/campaigns" className="text-link">
+              <Link to="/campaigns" className="text-link">
                 Explore more causes →
               </Link>
             </Notice>

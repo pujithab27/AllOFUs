@@ -1,4 +1,4 @@
-# Smart Donation System
+# AllOFUs
 
 A donation management application connecting donors and NGOs, with administrator account review and delivery tracking.
 
@@ -14,7 +14,7 @@ Photo recognition, receipt-photo comparison and voice transcription use a server
 
 ## Technology
 
-- Frontend: Next.js App Router, React and Leaflet.
+- Frontend: React, React Router, Vite and Leaflet.
 - Backend: Django and Django REST Framework.
 - Database: SQLite for local development; schema managed by Django migrations.
 - Authentication: server-side sessions, CSRF protection and separate browser-tab sign-ins.
@@ -30,15 +30,8 @@ Prerequisites: Git, Node.js 22 LTS, Python 3.12 or later, and internet access to
 Personal repository:
 
 ```powershell
-git clone --branch BOLISETTY-PUJITHA https://github.com/pujithab27/SmartDonationSystem.git
-cd SmartDonationSystem
-```
-
-Alternatively, clone the internship repository and enter its application folder:
-
-```powershell
-git clone --branch BOLISETTY-PUJITHA https://github.com/Springboard-Internship-2026/AI-Driven-Smart-Donation-Management-System-For-Intelligent-Resource-Allocat-And-Comm-Supp-OCT-2026.git internship-donations
-cd internship-donations\ai_driven_smart_donation_system
+git clone https://github.com/pujithab27/AllOFUs.git
+cd AllOFUs
 ```
 
 This directory is the **project root** for the remaining instructions.
@@ -74,7 +67,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open http://localhost:3000. Administrator login is at http://localhost:3000/admin/login. Stop either server with `Ctrl+C`.
+Open http://localhost:5175. Administrator login is at http://localhost:5175/admin/login. Stop either server with `Ctrl+C`.
 
 Each checkout has its own database and accounts. Repository uploads exclude `.env`, local databases, credentials, dependencies and generated files.
 
@@ -113,13 +106,13 @@ npm.cmd test
 npm.cmd run build
 ```
 
-The frontend build downloads its configured Google font and requires internet access. Automated provider tests use mocked responses; live Gemini checks require a working key and quota.
+Vite bundles Manrope from the installed font package. Run `npx playwright install chromium` once, then `npm.cmd run test:routes:live` with both servers running to check browser navigation. Automated provider tests use mocked responses; live Gemini checks require a working key and quota.
 
 ## Updating a checkout
 
 Save or commit local changes, then run `git pull --ff-only` on the intended branch. If dependency files changed, rerun the relevant installation command. Run `manage.py migrate` after pulling database migrations and restart both servers.
 
-The maintained branch in both repositories is `BOLISETTY-PUJITHA`. Do not push or merge into `main` without the repository owner's explicit confirmation.
+For production, serve `frontend/dist` with an SPA fallback to `index.html` and route `/api/` to Django before applying that fallback.
 
 ## Configuration and limitations
 

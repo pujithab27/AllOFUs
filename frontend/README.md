@@ -1,6 +1,6 @@
 # Frontend
 
-Next.js App Router application for donor, NGO and administrator workspaces. See the [project README](../README.md) for installation and account setup.
+React + Vite application for donor, NGO and administrator workspaces. See the [project README](../README.md) for installation and account setup.
 
 ## Commands
 
@@ -11,7 +11,7 @@ Run from `frontend` with the Django backend available on port 8000.
 | `npm.cmd ci` | Install dependencies from the lockfile. |
 | `npm.cmd run dev` | Start the development server. |
 | `npm.cmd test` | Run automated frontend tests. |
-| `npm.cmd run build` | Create a production build; requires network access for the configured font. |
+| `npm.cmd run build` | Create a production build with bundled fonts. |
 | `npm.cmd start` | Serve an existing production build. |
 
 Set `DJANGO_API_ORIGIN` in the frontend environment if the backend is not at `http://127.0.0.1:8000`.
@@ -30,7 +30,7 @@ Legacy campaign pages redirect to the NGO directory. Removed workspace routes ar
 
 ## Data flow
 
-1. `app/api/[...path]/route.js` proxies same-origin API calls to Django.
+1. `apiProxy.js` proxies same-origin API calls to Django.
 2. `lib/api.js` handles JSON, CSRF, cookies and state refresh after writes.
 3. `lib/tabSession.js` assigns a browser-tab session selector. Authentication remains in server-managed cookies.
 4. `lib/useAppData.js` shares the scoped API snapshot with workspace components.

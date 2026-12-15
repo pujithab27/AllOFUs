@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 export default function ErrorPage({ reset }) {
   return (
     <main className="container section chooser">
@@ -13,7 +12,7 @@ export default function ErrorPage({ reset }) {
         <button className="btn btn-primary" onClick={reset}>
           Try again
         </button>
-        <Link className="btn btn-outline" href="/">
+        <Link className="btn btn-outline" to="/">
           Back home
         </Link>
       </div>

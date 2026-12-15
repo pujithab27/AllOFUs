@@ -1,14 +1,13 @@
-"use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Input from "./Input";
 import Icon from "./Icon";
 import { Notice } from "./ui";
 import { loginAccount } from "../lib/api";
 import { loginDestination } from "../lib/loginDestination";
 export default function LoginForm({ role }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   async function login(email, password) {
@@ -18,7 +17,7 @@ export default function LoginForm({ role }) {
     try {
       await loginAccount(role, email, password);
       const next = new URLSearchParams(window.location.search).get("next");
-      router.push(loginDestination(role, next));
+      navigate(loginDestination(role, next));
     } catch (e) {
       setMessage(e.message);
       setBusy(false);
@@ -63,11 +62,11 @@ export default function LoginForm({ role }) {
       </p>
       {role !== "admin" && (
         <p className="switch-text">
-          New to Smart Donation System?{" "}
-          <Link href={`/${role}/signup`}>Create an account</Link>
+          New to AllOFUs?{" "}
+          <Link to={`/${role}/signup`}>Create an account</Link>
         </p>
       )}
-      <Link href="/login" className="switch-role">
+      <Link to="/login" className="switch-role">
         Sign in with a different role
       </Link>
     </form>

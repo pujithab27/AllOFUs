@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import useAppData from "../lib/useAppData";
 import { money } from "../lib/data";
 import { Notice } from "./ui";
@@ -32,7 +31,7 @@ export default function DonationReceipt({ id }) {
           Sign in to the donor account that made this contribution to view its
           receipt.
         </p>
-        <Link href={`/donor/login?next=${encodeURIComponent("/donations/" + id)}`} className="btn btn-primary">
+        <Link to={`/donor/login?next=${encodeURIComponent("/donations/" + id)}`} className="btn btn-primary">
           Donor login
         </Link>
       </section>
@@ -87,7 +86,7 @@ export default function DonationReceipt({ id }) {
             <Icon name="download" size={17} />
             Print / save receipt
           </button>
-          <Link href="/dashboard/donor" className="text-link">
+          <Link to="/dashboard/donor" className="text-link">
             Back to dashboard <Icon name="arrow" size={17} />
           </Link>
         </div>

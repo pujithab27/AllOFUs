@@ -1,7 +1,5 @@
-"use client";
 import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import useAppData from "../lib/useAppData";
 import { givingThemes, matchingNeeds, directoryHref } from "../lib/givingExchange";
@@ -24,7 +22,7 @@ export default function GivingBoard({ compact = false }) {
   const href = isDonor ? destination : session ? `/dashboard/${session.role}` : `/donor/login?next=${encodeURIComponent(destination)}`;
   return (
     <section className={`giving-finder${compact ? " compact-finder" : " story-finder"}`} aria-label="Find NGOs by what you can give">
-      {!compact && <div className="giving-story"><Image key={selected} src={story.image} alt={story.alt} fill sizes="(max-width: 760px) 100vw, 50vw" /><span className="story-image-label"><Icon name={categoryIcons[selected]} size={16} />{story.caption}</span><div className="giving-story-caption" aria-live="polite"><span>THE POSSIBILITIES IN EVERY GIFT</span><h3>{story.line}</h3><small>Illustrative photography</small></div></div>}
+      {!compact && <div className="giving-story"><img key={selected} src={story.image} alt={story.alt} style={{position:"absolute",inset:0,width:"100%",height:"100%"}} sizes="(max-width: 760px) 100vw, 50vw" /><span className="story-image-label"><Icon name={categoryIcons[selected]} size={16} />{story.caption}</span><div className="giving-story-caption" aria-live="polite"><span>THE POSSIBILITIES IN EVERY GIFT</span><h3>{story.line}</h3><small>Illustrative photography</small></div></div>}
       <div className="giving-controls">
       {!compact && <div className="finder-prompt"><span className="petal-label label-lavender">Choose what you can share</span></div>}
       <div className="giving-categories" role="group" aria-label="Choose what to give">
@@ -34,7 +32,7 @@ export default function GivingBoard({ compact = false }) {
       </div>
       <div className="giving-match">
         <div aria-live="polite" aria-atomic="true"><h3>{theme.caption}</h3><p>{theme.detail}</p><span className="match-status">{error ? "Request counts are unavailable right now." : !ready ? "Loading community needs…" : isDonor ? `${needs.length} open ${needs.length === 1 ? "request" : "requests"} in ${theme.category.toLowerCase()}` : session ? "Continue in your community workspace" : "Sign in with an approved donor account to view item requests"}</span></div>
-        <Link href={href} className="round-link">{isDonor ? "Find matching NGOs" : session ? "Your workspace" : "Find a connection"}<span><Icon name="diagonal" size={19} /></span></Link>
+        <Link to={href} className="round-link">{isDonor ? "Find matching NGOs" : session ? "Your workspace" : "Find a connection"}<span><Icon name="diagonal" size={19} /></span></Link>
       </div>
       </div>
     </section>

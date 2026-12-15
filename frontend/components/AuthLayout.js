@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Brand from "./Brand";
 import Icon from "./Icon";
 export default function AuthLayout({ role, title, subtitle, children, variant }) {
@@ -57,13 +57,13 @@ export default function AuthLayout({ role, title, subtitle, children, variant })
           </div>
         </div>
         <span className="tiny">
-          Smart Donation System · A kinder world starts with us.
+          AllOFUs · A kinder world starts with us.
         </span>
       </aside>
       <section className="auth-main">
         <div className="form-card">
-          <Link href="/" className="back-link">
-            ← Back to Smart Donation System
+          <Link to="/" className="back-link">
+            ← Back to AllOFUs
           </Link>
           <div className="form-header">
             <span

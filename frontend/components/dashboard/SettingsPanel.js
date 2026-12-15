@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef, useState } from "react";
 import Input from "../Input";
 import { Notice } from "../ui";

@@ -1,4 +1,4 @@
-/* Smart Donation System design system — shared by the public site and role workspaces. */
+/* AllOFUs design system — shared by the public site and role workspaces. */
 :root {
   --cream: #f8f7f2;
   --paper: #fff;
@@ -11,6 +11,7 @@
   --orange: #d77c3f;
   --peach: #f6e7d8;
   --radius: 14px;
+  --font-manrope: "Manrope Variable";
   --font: var(--font-manrope), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 * {

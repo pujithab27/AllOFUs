@@ -1,9 +1,8 @@
-"use client";
 import { VoiceInput, VoiceTextarea } from "../VoiceField";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../Icon";
 import ItemRequestSummary from "../ItemRequestSummary";
 import { Notice, EmptyState } from "../ui";
@@ -22,7 +21,7 @@ const initialFields = (ngo) => ({
 });
 
 export default function NgoRequests({ data, session, ngo, mode = "requests" }) {
-  const router = useRouter(), params = useSearchParams();
+  const navigate = useNavigate(), [params] = useSearchParams();
   const editId = mode === "create" ? params.get("edit") : null;
   const initializedEdit = useRef(null);
   const catalog = data.itemCatalog || [];
@@ -82,7 +81,7 @@ export default function NgoRequests({ data, session, ngo, mode = "requests" }) {
       setSavedId(result.id); setStatus(result.status); setRequestQuery("");
       setMessage(editing ? "Your request has been updated." : "Request published. Donors can now find the items you need.");
       clearForm();
-      router.push(`/dashboard/ngo/requests?request=${result.id}&saved=${result.id}`);
+      navigate(`/dashboard/ngo/requests?request=${result.id}&saved=${result.id}`);
     } catch (issue) { setError(issue.message); }
     finally { setBusy(false); }
   }
@@ -98,7 +97,7 @@ export default function NgoRequests({ data, session, ngo, mode = "requests" }) {
   }
   return (
     <div className="goods-workspace">
-      {!selectedRequest && <nav className="request-page-nav" aria-label="NGO requests"><Link href="/dashboard/ngo/create" aria-current={mode === "create" ? "page" : undefined}>Request items</Link><Link href="/dashboard/ngo/requests" aria-current={mode === "requests" ? "page" : undefined}>My requests</Link></nav>}
+      {!selectedRequest && <nav className="request-page-nav" aria-label="NGO requests"><Link to="/dashboard/ngo/create" aria-current={mode === "create" ? "page" : undefined}>Request items</Link><Link to="/dashboard/ngo/requests" aria-current={mode === "requests" ? "page" : undefined}>My requests</Link></nav>}
       {mode === "requests" && params.get("saved") && !message && <Notice>Request saved. Donors can find your open requests.</Notice>}
       {message && <Notice>{message}</Notice>}
       {editId && !requests.some((request) => String(request.id) === editId) && <Notice error>This request is unavailable. Open Requested items to choose one of your requests.</Notice>}
@@ -131,7 +130,7 @@ export default function NgoRequests({ data, session, ngo, mode = "requests" }) {
               <label className="field"><span>Needed by <small>(optional)</small></span><VoiceInput type="date" name="neededBy" value={fields.neededBy} onChange={updateField} /></label>
               <label className="field"><span>Notes for donors <small>(optional)</small></span><VoiceTextarea name="notes" value={fields.notes} onChange={updateField} maxLength={2000} rows={3} placeholder="e.g. New notebooks; deliveries accepted Monday–Friday, 10 am–4 pm." /></label>
               {error && <Notice error>{error}</Notice>}
-              <div className="goods-form-actions"><button type="submit" className="btn btn-primary" disabled={!catalog.length}>{busy ? "Saving…" : editing ? "Save changes" : "Publish request"}<Icon name="arrow" size={17} /></button>{editing && <Link className="btn btn-outline" href="/dashboard/ngo/requests">Cancel edit</Link>}</div>
+              <div className="goods-form-actions"><button type="submit" className="btn btn-primary" disabled={!catalog.length}>{busy ? "Saving…" : editing ? "Save changes" : "Publish request"}<Icon name="arrow" size={17} /></button>{editing && <Link className="btn btn-outline" to="/dashboard/ngo/requests">Cancel edit</Link>}</div>
             </fieldset>
           </form>
         </section>}
@@ -140,12 +139,12 @@ export default function NgoRequests({ data, session, ngo, mode = "requests" }) {
           <div className="goods-status-tabs" aria-label="Request status">{["Open", "Closed", "All"].map((value) => <button type="button" key={value} aria-pressed={status === value} onClick={() => setStatus(value)}>{value}</button>)}</div>
           <label className="goods-search"><Icon name="search" size={17} /><input type="search" placeholder="Search your requests…" aria-label="Search your requests" value={requestQuery} onChange={(event) => setRequestQuery(event.target.value)} /></label>
           </>}
-          {selectedRequest && <Link className="workflow-back" href="/dashboard/ngo/requests">&larr; All requests</Link>}
+          {selectedRequest && <Link className="workflow-back" to="/dashboard/ngo/requests">&larr; All requests</Link>}
           {params.get("request") && !selectedRequest && <Notice error>This request is unavailable. Choose a request below.</Notice>}
           {listError && <Notice error>{listError}</Notice>}
           <div className="goods-request-list">{!selectedRequest && <NgoRequestList requests={visibleRequests} matches={data.matches}/>}
-          {(selectedRequest ? [selectedRequest] : []).map((entry) => <ItemRequestSummary key={entry.id} request={entry} updates={<NgoDeliveryUpdates matches={data.matches} requestId={entry.id} closed={entry.status === "Closed"}/>} highlighted={savedId === entry.id || params.get("saved") === String(entry.id)}><Link href={`/dashboard/ngo/create?edit=${entry.id}`}>Edit request</Link><button type="button" disabled={busy || workingId !== null} onClick={() => changeStatus(entry)}>{workingId === entry.id ? "Saving…" : entry.status === "Open" ? "Close request" : "Reopen request"}</button>{entry.canDelete ? <DeleteItemButton label={entry.title} disabled={busy || workingId !== null} onDelete={() => deleteItemRequest(entry.id, entry.version)}/> : <small>Donation history is kept. Close this request to stop offers.</small>}</ItemRequestSummary>)}
-            {!selectedRequest && !visibleRequests.length && <EmptyState title={requests.length ? "No matching requests" : "Your first request starts here"}>{requests.length ? "Try another search or status filter." : <Link href="/dashboard/ngo/create">Request items to get started →</Link>}</EmptyState>}</div>
+          {(selectedRequest ? [selectedRequest] : []).map((entry) => <ItemRequestSummary key={entry.id} request={entry} updates={<NgoDeliveryUpdates matches={data.matches} requestId={entry.id} closed={entry.status === "Closed"}/>} highlighted={savedId === entry.id || params.get("saved") === String(entry.id)}><Link to={`/dashboard/ngo/create?edit=${entry.id}`}>Edit request</Link><button type="button" disabled={busy || workingId !== null} onClick={() => changeStatus(entry)}>{workingId === entry.id ? "Saving…" : entry.status === "Open" ? "Close request" : "Reopen request"}</button>{entry.canDelete ? <DeleteItemButton label={entry.title} disabled={busy || workingId !== null} onDelete={() => deleteItemRequest(entry.id, entry.version)}/> : <small>Donation history is kept. Close this request to stop offers.</small>}</ItemRequestSummary>)}
+            {!selectedRequest && !visibleRequests.length && <EmptyState title={requests.length ? "No matching requests" : "Your first request starts here"}>{requests.length ? "Try another search or status filter." : <Link to="/dashboard/ngo/create">Request items to get started →</Link>}</EmptyState>}</div>
         </section>}
       </div>
     </div>

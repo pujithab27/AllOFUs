@@ -23,7 +23,7 @@ django.setup()
 from donations.models import User
 from PIL import Image, ImageDraw
 
-origin = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
+origin = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5175").rstrip("/")
 suffix = secrets.token_hex(4)
 password = secrets.token_urlsafe(20)
 output = Path(__file__).resolve().parents[2] / "output" / "qa-private"

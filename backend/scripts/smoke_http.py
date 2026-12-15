@@ -1,6 +1,6 @@
-r"""Check the approval workflow through a running Next.js proxy.
+r"""Check the approval workflow through a running Vite proxy.
 
-Run from backend: .\.venv\Scripts\python.exe scripts/smoke_http.py http://localhost:3000
+Run from backend: .\.venv\Scripts\python.exe scripts/smoke_http.py http://localhost:5175
 Both servers must use the database configured in this process.
 Creates random test accounts and removes only those accounts afterward.
 """
@@ -19,7 +19,7 @@ import django
 django.setup()
 from donations.models import Activity, User, LoginEvent
 
-origin = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000").rstrip("/")
+origin = (sys.argv[1] if len(sys.argv) > 1 else "http://localhost:5175").rstrip("/")
 suffix = secrets.token_hex(8)
 password = secrets.token_urlsafe(24)
 emails = [f"http-{role}-{suffix}@example.test" for role in ["admin", "donor", "ngo"]]

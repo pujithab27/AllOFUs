@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { quantityLabel } from "../../lib/itemExchange";
 
 export function ngoDeliveryStep(match) {
@@ -20,7 +20,7 @@ export default function NgoDeliveryUpdates({ matches = [], requestId, closed = f
         {requestId == null && match.requestTitle && <p>For: {match.requestTitle}</p>}
         <p>{step.detail}</p>
         {match.status === "Pickup scheduled" && <div className="ngo-pickup-summary"><strong>{match.pickupAt ? new Date(match.pickupAt).toLocaleString("en-IN", {dateStyle: "medium", timeStyle: "short"}) : "Pickup time not recorded"}</strong><span>{[match.pickupAddress, match.pickupCity, match.pickupState, match.pickupPincode].filter(Boolean).join(", ")}</span></div>}
-        <Link className="btn btn-outline btn-small" href={`/dashboard/ngo/matches?match=${match.id}`}>{step.action}</Link>
+        <Link className="btn btn-outline btn-small" to={`/dashboard/ngo/matches?match=${match.id}`}>{step.action}</Link>
       </article>;
     })}</div>}
   </section>;

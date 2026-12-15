@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import {mkdirSync} from 'node:fs';
-const origin='http://localhost:3000';const base=(await (await fetch(origin+'/api/state/')).json()).data;
+const origin='http://localhost:5175';const base=(await (await fetch(origin+'/api/state/')).json()).data;
 const donor={id:8001,name:'Asha Rao',email:'asha@example.test',role:'donor',approvalStatus:'Approved',canLogin:true,isActive:true,joinedAt:'2026-11-01',phone:'9876543210',address:'Community Road',city:'Hyderabad',state:'Telangana',pincode:'500001'};
 const ngo={...donor,id:8002,name:'Community Kitchen',role:'ngo',email:'kitchen@example.test'};
 const data={...base,users:[donor,ngo],ngos:[],matches:[],itemDonations:[{id:801,name:'Rice',unit:'kg',quantity:10,completed:0,available:10,status:'Pending',donorEmail:donor.email,donorName:donor.name}],itemRequests:[],settings:{},accountActivity:[],contacts:[],flags:[]};

@@ -36,7 +36,7 @@ test("pickup datetime retains the same instant across local conversion", () => {
 });
 
 test("choosing an NGO request carries both item and request through the saved donation", () => {
-  const give = new URL(requestDonationHref(42, "school-bag"), "http://localhost:3000");
+  const give = new URL(requestDonationHref(42, "school-bag"), "http://localhost:5175");
   assert.equal(give.pathname, "/dashboard/donor/give");
   assert.equal(give.searchParams.get("item"), "school-bag");
   const matches = new URL(donationMatchesHref(17, give.searchParams.get("request")), give.origin);

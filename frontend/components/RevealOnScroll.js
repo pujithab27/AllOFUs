@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 
 // Progressive enhancement: content remains visible if motion or JS is unavailable.

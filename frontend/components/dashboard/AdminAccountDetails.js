@@ -1,4 +1,3 @@
-"use client";
 import { useState } from "react";
 import { Notice, Status } from "../ui";
 import AdminTracking from "./AdminTracking";

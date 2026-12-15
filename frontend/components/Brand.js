@@ -1,10 +1,10 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 export default function Brand({ light = false }) {
   return (
     <Link
-      href="/"
+      to="/"
       className={`brand${light ? " light" : ""}`}
-      aria-label="Smart Donation System home"
+      aria-label="AllOFUs home"
     >
       <svg
         width="35"
@@ -19,8 +19,7 @@ export default function Brand({ light = false }) {
         <circle cx="17.5" cy="18" r="3" fill="#fffdf6" />
       </svg>
       <span className="brand-name">
-        <span>Smart Donation</span>{" "}
-        <span className="brand-subtitle">System</span>
+        AllOFUs
       </span>
     </Link>
   );

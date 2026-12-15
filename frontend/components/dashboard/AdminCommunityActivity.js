@@ -1,4 +1,3 @@
-"use client";
 import { useState } from "react";
 import { resolveActivity } from "../../lib/api";
 import { Notice } from "../ui";

@@ -1,6 +1,5 @@
-"use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { request, refreshAppData } from "../../lib/api";
 import { quantityLabel } from "../../lib/itemExchange";
 import { EmptyState, Notice } from "../ui";
@@ -43,10 +42,10 @@ export default function AvailableDonations({ data, session }) {
           {offer.image && <img src={offer.image} alt={offer.name} style={{width: "100%", height: 180, objectFit: "contain", borderRadius: 12, background: "#f6f7f5"}}/>}
           <small>{offer.category}</small><h3>{offer.name}</h3><p><strong>{quantityLabel(offer.available, offer.unit)}</strong> available · {offer.city}</p>
           {offer.notes && <p>{offer.notes}</p>}
-          {offer.interestRequestId ? <Notice>Interest sent. The donor will review your request.<br/><Link className="text-link" href="/dashboard/ngo/requests">View your requests</Link></Notice> : <form onSubmit={(event) => {event.preventDefault(); expressInterest(offer, quantity);}}>
+          {offer.interestRequestId ? <Notice>Interest sent. The donor will review your request.<br/><Link className="text-link" to="/dashboard/ngo/requests">View your requests</Link></Notice> : <form onSubmit={(event) => {event.preventDefault(); expressInterest(offer, quantity);}}>
             <label className="field"><span>Quantity needed ({offer.unit})</span><input aria-label={`Quantity needed for ${offer.name}`} type="number" inputMode="numeric" min="1" max={Math.floor(Number(offer.available))} step="1" required value={quantity} onChange={(event) => setSelected({...selected, [offer.id]: event.target.value})}/></label>
             <p className="tiny">Up to {quantityLabel(offer.available, offer.unit)} available. Sending interest does not reserve the items.</p>
-            {profileReady ? <details><summary>Delivery & contact from your NGO profile</summary><p>{[profile.address, profile.city, profile.state, profile.pincode].join(", ")}</p><p>{profile.phone}</p><Link href="/dashboard/ngo/profile">Update profile</Link></details> : <Notice>Complete your address and phone in <Link href="/dashboard/ngo/profile">Organization profile</Link> once to use this shortcut.</Notice>}
+            {profileReady ? <details><summary>Delivery & contact from your NGO profile</summary><p>{[profile.address, profile.city, profile.state, profile.pincode].join(", ")}</p><p>{profile.phone}</p><Link to="/dashboard/ngo/profile">Update profile</Link></details> : <Notice>Complete your address and phone in <Link to="/dashboard/ngo/profile">Organization profile</Link> once to use this shortcut.</Notice>}
             <button className="btn btn-primary btn-small" disabled={busy !== null || !profileReady}>{busy === offer.id ? "Sending..." : "Request this quantity"}</button>
           </form>}
         </article>;

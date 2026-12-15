@@ -1,17 +1,16 @@
-"use client";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Icon from "./Icon";
 import { Progress } from "./ui";
 import { money, percent } from "../lib/data";
 import { toggleSaved, getSession } from "../lib/api";
 export default function CampaignCard({ campaign, saved = false }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [error, setError] = useState("");
   async function save() {
     if (getSession()?.role !== "donor") {
-      router.push(
+      navigate(
         `/donor/login?next=${encodeURIComponent("/campaigns/" + campaign.id)}`,
       );
       return;
@@ -28,7 +27,7 @@ export default function CampaignCard({ campaign, saved = false }) {
     >
       <div className="campaign-image">
         <Link
-          href={`/campaigns/${campaign.id}`}
+          to={`/campaigns/${campaign.id}`}
           tabIndex={-1}
           aria-hidden="true"
         >
@@ -61,7 +60,7 @@ export default function CampaignCard({ campaign, saved = false }) {
           {campaign.ngo}
         </div>
         <h3>
-          <Link href={`/campaigns/${campaign.id}`}>{campaign.title}</Link>
+          <Link to={`/campaigns/${campaign.id}`}>{campaign.title}</Link>
         </h3>
         <p>{campaign.description}</p>
         <div className="raised-row">
@@ -80,7 +79,7 @@ export default function CampaignCard({ campaign, saved = false }) {
             {campaign.location}
           </span>
         </div>
-        <Link href={`/campaigns/${campaign.id}`} className="campaign-link">
+        <Link to={`/campaigns/${campaign.id}`} className="campaign-link">
           {campaign.status === "Completed"
             ? "See the impact"
             : "Support this cause"}{" "}

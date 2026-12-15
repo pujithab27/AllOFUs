@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { categories } from "../../lib/data";
 import { createCampaign } from "../../lib/api";
 import Input from "../Input";
@@ -10,7 +8,7 @@ export default function CampaignForm({
   verified,
   defaultCategory = "Education",
 }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [image, setImage] = useState("");
@@ -78,7 +76,7 @@ export default function CampaignForm({
         },
         status,
       );
-      router.push("/dashboard/ngo/campaigns");
+      navigate("/dashboard/ngo/campaigns");
     } catch (err) {
       setNotice(err.message);
       setBusy(false);

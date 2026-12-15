@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Icon from "./Icon";
 import PublicLayout from "./PublicLayout";
 export default function RoleChooser({ signup = false }) {
@@ -13,7 +13,7 @@ export default function RoleChooser({ signup = false }) {
             </>
           ) : (
             <>
-              Welcome to <em>Smart Donation System.</em>
+              Welcome to <em>AllOFUs.</em>
             </>
           )}
         </h1>
@@ -38,7 +38,7 @@ export default function RoleChooser({ signup = false }) {
             ],
           ].map(([role, title, text, icon]) => (
             <Link
-              href={`/${role}/${signup ? "signup" : "login"}`}
+              to={`/${role}/${signup ? "signup" : "login"}`}
               key={role}
               className="role-card"
             >
@@ -57,7 +57,7 @@ export default function RoleChooser({ signup = false }) {
           ))}
         </div>
         {!signup && (
-          <Link className="muted text-link" href="/admin/login">
+          <Link className="muted text-link" to="/admin/login">
             Platform administrator? Admin access{" "}
             <Icon name="diagonal" size={15} />
           </Link>

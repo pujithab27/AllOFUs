@@ -1,10 +1,9 @@
-"use client";
 import { useLayoutEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useLocation } from "react-router-dom";
 import { createHomeScrollController } from "../lib/homeScroll";
 
 export default function HomeScrollReset() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   const controller = useRef(null);
   useLayoutEffect(() => {
     controller.current = createHomeScrollController(window);

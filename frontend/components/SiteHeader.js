@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import Brand from "./Brand";
 import Icon from "./Icon";
@@ -22,8 +20,8 @@ export default function SiteHeader() {
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState("");
   const toggle = useRef(null);
-  const pathname = usePathname();
-  const router = useRouter();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { session } = useAppData();
 
   function closeMenu(restoreFocus = false) {
@@ -49,7 +47,7 @@ export default function SiteHeader() {
     try {
       await clearSession();
       setOpen(false);
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true });
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     } catch (err) {
       setLogoutError(err.message);
@@ -81,7 +79,7 @@ export default function SiteHeader() {
           <div className="nav-menu-heading" aria-hidden="true"><span>A little good starts here.</span><span className="nav-menu-flower">✳</span></div>
           {links.map(([href, label], index) => {
             const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
-            return <Link key={href} href={href} onClick={() => closeMenu()} style={{ "--nav-order": index }}
+            return <Link key={href} to={href} onClick={() => closeMenu()} style={{ "--nav-order": index }}
               className={active ? "active" : ""}
               aria-current={active ? "page" : undefined}>
               <span className="nav-link-number" aria-hidden="true">0{index + 1}</span>
@@ -90,10 +88,10 @@ export default function SiteHeader() {
             </Link>;
           })}
           <div className="mobile-auth">
-            <Link href={session ? `/dashboard/${session.role}` : "/login"} onClick={() => setOpen(false)}>
+            <Link to={session ? `/dashboard/${session.role}` : "/login"} onClick={() => setOpen(false)}>
               {session ? "My dashboard" : "Log in"}
             </Link>
-            {!session && <Link href="/register" onClick={() => setOpen(false)}>Sign up</Link>}
+            {!session && <Link to="/register" onClick={() => setOpen(false)}>Sign up</Link>}
           </div>
         </nav>
         <button ref={toggle} className="icon-button menu-toggle" type="button"
@@ -101,14 +99,14 @@ export default function SiteHeader() {
           aria-label={open ? "Close navigation" : "Open navigation"}
           onClick={() => open ? closeMenu(true) : setOpen(true)}><span className="menu-glyph" aria-hidden="true"><span /><span /><span /></span></button>
         <div className={`nav-actions${session ? " signed-in" : ""}`}>
-          <Link className="nav-login" href={session ? `/dashboard/${session.role}` : "/login"}>
+          <Link className="nav-login" to={session ? `/dashboard/${session.role}` : "/login"}>
             {session ? "My dashboard" : "Log in"}
           </Link>
           {session && <button type="button" className="signout-button" onClick={logout} disabled={signingOut}>
             <Icon name="logout" size={16} />
             {signingOut ? "Signing out…" : "Sign out"}
           </button>}
-          <Link className="btn btn-primary btn-small nav-signup" href={session ? `/dashboard/${session.role}` : "/register"}>{session ? "Open workspace" : "Sign up"}<Icon name="diagonal" size={17} /></Link>
+          <Link className="btn btn-primary btn-small nav-signup" to={session ? `/dashboard/${session.role}` : "/register"}>{session ? "Open workspace" : "Sign up"}<Icon name="diagonal" size={17} /></Link>
         </div>
       </div>
       {logoutError && <p className="container logout-error" role="alert">{logoutError}</p>}

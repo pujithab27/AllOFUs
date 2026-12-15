@@ -2,7 +2,7 @@
 export function addMapTiles(L, map, onError) {
   const failed = new Set();
   let timer, retried = false, disposed = false;
-  const layer = L.tileLayer(process.env.NEXT_PUBLIC_MAP_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const layer = L.tileLayer((typeof __MAP_TILE_URL__ !== "undefined" && __MAP_TILE_URL__) || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     referrerPolicy: 'strict-origin-when-cross-origin',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',

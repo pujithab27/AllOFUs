@@ -1,6 +1,6 @@
 import {chromium} from '@playwright/test';
 import assert from 'node:assert/strict';
-const origin=process.env.MAP_TEST_ORIGIN || 'http://127.0.0.1:3011';
+const origin=process.env.MAP_TEST_ORIGIN || 'http://127.0.0.1:5175';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const location={id:'map-1',name:'34-147/1 Main Road, Bengaluru, Karnataka, 560001',lat:12.9716,lon:77.5946,fields:{address:'34-147/1 Main Road',city:'Bengaluru',state:'Karnataka',pincode:'560001'}};

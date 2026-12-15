@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { reviewNgo, reviewCampaign } from "../../lib/api";
 import { money } from "../../lib/data";

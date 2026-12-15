@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import useAppData from "../lib/useAppData";
 import NgoCard from "./NgoCard";
 import ItemRequestSummary from "./ItemRequestSummary";
@@ -39,7 +37,7 @@ export default function NgoDirectory({ standalone = false }) {
         <label className="ngo-finder-category"><span>Item category</span><select value={category} onChange={(event) => setCategory(event.target.value)} disabled={!session}><option value="All">All categories</option>{categories.map((name) => <option key={name}>{name}</option>)}</select></label>
       </div>
       <div className="ngo-finder-results"><p role="status">{ready ? `${ngos.length} ${ngos.length === 1 ? "NGO" : "NGOs"} found` : "Finding NGOs…"}</p><label className="check"><input type="checkbox" checked={needsOnly} onChange={(event) => setNeedsOnly(event.target.checked)} disabled={!session} />With open requests</label></div>
-      {!session && ready && <Notice><Link href="/donor/login?next=%2Fngos">Sign in as an approved donor</Link> to view requested items and NGO delivery locations.</Notice>}
+      {!session && ready && <Notice><Link to="/donor/login?next=%2Fngos">Sign in as an approved donor</Link> to view requested items and NGO delivery locations.</Notice>}
       <div className="ngo-grid ngo-finder-grid">{ngos.map((ngo) => {
         const openRequests = requests.filter((entry) => entry.ownerEmail === ngo.email && entry.status === "Open");
         return <NgoCard key={ngo.email} ngo={ngo} requests={session ? openRequests : undefined} expanded={expandedEmail === ngo.email} onToggle={() => setExpandedEmail(expandedEmail === ngo.email ? null : ngo.email)}>

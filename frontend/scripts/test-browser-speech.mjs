@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 const native = process.argv.includes('--native');
-const origin = process.env.VOICE_TEST_ORIGIN || 'http://127.0.0.1:3000';
+const origin = process.env.VOICE_TEST_ORIGIN || 'http://127.0.0.1:5175';
 assert.ok(['localhost','127.0.0.1'].includes(new URL(origin).hostname));
 const cases = JSON.parse(fs.readFileSync('tests/fixtures/donation-voice-cases.json','utf8'));
 const catalog = ['Backpack','Shirt','Notebook','Rice','School Bag','Book','Blanket'].map(name=>({id:name.toLowerCase().replaceAll(' ','-'),name,category:'Test items',unit:'unit'}));

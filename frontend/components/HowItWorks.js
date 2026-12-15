@@ -1,4 +1,3 @@
-"use client";
 import { useState } from "react";
 import { steps } from "../lib/data";
 import { SectionHeading } from "./ui";

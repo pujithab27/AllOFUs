@@ -1,7 +1,5 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Input from "./Input";
 import ProfileFields from "./ProfileFields";
 import { Notice } from "./ui";
@@ -42,8 +40,8 @@ export default function SignupForm({ role }) {
       <h2 id="pending-heading">Registration submitted</h2>
       <p>Your {role === "ngo" ? "organization" : "donor"} account for <strong>{registeredEmail}</strong> is ready for review.</p>
       <div className="pending-explanation"><Icon name="clock" size={22} /><div><strong>Awaiting administrator approval</strong><p>You can log in once an administrator has reviewed and approved your account.</p></div></div>
-      <Link className="btn btn-primary full-width" href={`/${role}/login`}>Go to login <Icon name="arrow" size={18} /></Link>
-      <Link className="text-link" href="/">Back to Smart Donation System</Link>
+      <Link className="btn btn-primary full-width" to={`/${role}/login`}>Go to login <Icon name="arrow" size={18} /></Link>
+      <Link className="text-link" to="/">Back to AllOFUs</Link>
     </section>
   );
   return (
@@ -70,8 +68,8 @@ export default function SignupForm({ role }) {
       <label className="check">
         <input type="checkbox" name="agree" required />
         <span>
-          I agree to the <Link href="/terms">terms</Link> and{" "}
-          <Link href="/privacy">privacy policy</Link>
+          I agree to the <Link to="/terms">terms</Link> and{" "}
+          <Link to="/privacy">privacy policy</Link>
           {role === "ngo"
             ? " and confirm these organization details are accurate."
             : "."}
@@ -93,7 +91,7 @@ export default function SignupForm({ role }) {
       </button>
       <p className="switch-text">
         Already part of the community?{" "}
-        <Link href={`/${role}/login`}>Log in</Link>
+        <Link to={`/${role}/login`}>Log in</Link>
       </p>
     </form>
   );

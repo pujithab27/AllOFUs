@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Icon from "./Icon";
 export default function NgoCard({ ngo, requests, expanded = false, onToggle, children }) {
   const items = requests ? [...new Set(requests.flatMap((request) => request.items.map((item) => item.name)))] : [];
@@ -24,7 +24,7 @@ export default function NgoCard({ ngo, requests, expanded = false, onToggle, chi
           "Working with communities to turn generosity into meaningful support."}
       </p>
       {requests ? <><div className="ngo-needed-tags">{items.slice(0, 4).map((item) => <span key={item}>{item}</span>)}{items.length > 4 && <span>+{items.length - 4} more</span>}</div><button type="button" className="ngo-view-requests" onClick={onToggle} aria-expanded={expanded} aria-controls={`ngo-requests-${ngo.id}`}>{expanded ? "Hide requests" : `View requests (${requests.length})`}<Icon name={expanded ? "close" : "arrow"} size={17} /></button><div id={`ngo-requests-${ngo.id}`} hidden={!expanded}>{children}</div></> : <Link
-        href={`/ngos/${encodeURIComponent(ngo.email)}`}
+        to={`/ngos/${encodeURIComponent(ngo.email)}`}
         className="text-link"
       >
         Meet the organization <Icon name="diagonal" size={16} />

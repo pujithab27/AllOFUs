@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import useAppData from "../lib/useAppData";
 import { categories, percent } from "../lib/data";

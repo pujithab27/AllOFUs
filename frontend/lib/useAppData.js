@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useSyncExternalStore } from "react";
 import { subscribe, getSnapshot, getServerSnapshot, refreshAppData } from "./api";
 

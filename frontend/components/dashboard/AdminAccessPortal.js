@@ -1,7 +1,5 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Icon from "../Icon";
 import { Notice } from "../ui";
 import { approveAccounts, refreshAppData, reviewAccount } from "../../lib/api";
@@ -111,8 +109,8 @@ export default function AdminAccessPortal({ data, section = "overview", onOpenAc
     {notice && <Notice>{notice}</Notice>}
     {overview ? <>
       <section className="access-welcome">
-        <div><span className="eyebrow">GOOD BEGINS WITH TRUST</span><h2>Make room for<br /><em>the next act of kindness.</em></h2><p>Every new donor and NGO starts here. A thoughtful review makes our giving community stronger.</p><Link href="/dashboard/admin/approvals" className="access-button cream">Review accounts <Icon name="arrow" size={17} /></Link></div>
-        <div className="review-readout"><span className="mono-label">AWAITING YOUR REVIEW</span><strong>{String(pending.length).padStart(2, "0")}</strong><span>{pending.length === 1 ? "account needs a decision" : "accounts need a decision"}</span><Link href="/dashboard/admin/approvals">Open the review queue <Icon name="diagonal" size={20} /></Link></div>
+        <div><span className="eyebrow">GOOD BEGINS WITH TRUST</span><h2>Make room for<br /><em>the next act of kindness.</em></h2><p>Every new donor and NGO starts here. A thoughtful review makes our giving community stronger.</p><Link to="/dashboard/admin/approvals" className="access-button cream">Review accounts <Icon name="arrow" size={17} /></Link></div>
+        <div className="review-readout"><span className="mono-label">AWAITING YOUR REVIEW</span><strong>{String(pending.length).padStart(2, "0")}</strong><span>{pending.length === 1 ? "account needs a decision" : "accounts need a decision"}</span><Link to="/dashboard/admin/approvals">Open the review queue <Icon name="diagonal" size={20} /></Link></div>
       </section>
       <div className="access-metrics">
         {[{ title: "Awaiting review", value: pending.length, detail: "Your next opportunity to help", icon: "clock", tone: "warm" }, { title: "Donor accounts", value: accounts.filter((a) => a.role === "donor").length, detail: `${pending.filter((a) => a.role === "donor").length} awaiting approval`, icon: "people", tone: "sage" }, { title: "NGO partners", value: accounts.filter((a) => a.role === "ngo").length, detail: `${pending.filter((a) => a.role === "ngo").length} awaiting approval`, icon: "building", tone: "lilac" }, { title: "Access granted", value: accounts.filter((a) => a.canLogin).length, detail: "Approved and active accounts", icon: "shield", tone: "sage" }].map((metric) => <article className={`access-metric ${metric.tone}`} key={metric.title}><div><span>{metric.title}</span><Icon name={metric.icon} size={19} /></div><strong>{metric.value}</strong><small>{metric.detail}</small></article>)}
@@ -120,7 +118,7 @@ export default function AdminAccessPortal({ data, section = "overview", onOpenAc
       <div className="access-overview-grid">
         <section className="access-panel"><div className="access-panel-heading"><div><span className="eyebrow">THE NEXT WELCOME</span><h2>Approval queue <span className="access-count">{pending.length}</span></h2><p>New accounts stay signed out until you approve them.</p></div><Icon name="shield" size={24} /></div>
           {pending.length ? <div className="access-queue">{pending.slice(0, 5).map((account) => <article key={account.id}><Avatar account={account} /><div className="access-person"><strong>{account.name}</strong><small>{account.email}</small><span>{roleName(account.role)} · {account.city || "Location not provided"}</span></div><button className="access-button secondary" onClick={() => openReview(account)}>Review <Icon name="arrow" size={15} /></button></article>)}</div> : <Blank title="Everyone has been welcomed">New donor and NGO registrations will appear here for your review.</Blank>}
-          <Link className="access-panel-link" href="/dashboard/admin/approvals">View all accounts <Icon name="arrow" size={17} /></Link>
+          <Link className="access-panel-link" to="/dashboard/admin/approvals">View all accounts <Icon name="arrow" size={17} /></Link>
         </section>
         <div className="access-side-panels"><section className="access-panel"><div className="access-panel-heading"><div><span className="eyebrow">A GROWING COMMUNITY</span><h2>Recent registrations</h2></div></div><div className="access-recent">{[...accounts].sort((a, b) => new Date(b.joinedAt) - new Date(a.joinedAt)).slice(0, 4).map((account) => <button key={account.id} onClick={() => openReview(account)}><Avatar account={account} /><span><strong>{account.name}</strong><small>{roleName(account.role)} · {date(account.joinedAt)}</small></span><Status account={account} /></button>)}{!accounts.length && <p>No registrations yet.</p>}</div></section>
           <section className="access-note"><Icon name="shield" size={23} /><div><h3>Your review makes a difference.</h3><p>Verify the person or organization, then approve their place in the community. Access can be paused whenever a closer look is needed.</p></div></section>

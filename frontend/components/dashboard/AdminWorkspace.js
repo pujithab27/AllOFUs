@@ -1,4 +1,3 @@
-"use client";
 import { useState } from "react";
 import AdminAccountDetails from "./AdminAccountDetails";
 import AdminAccessPortal from "./AdminAccessPortal";

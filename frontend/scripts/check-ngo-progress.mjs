@@ -1,6 +1,6 @@
 import {chromium} from 'playwright';
 import {mkdirSync} from 'node:fs';
-const origin='http://localhost:3000';
+const origin='http://localhost:5175';
 const base=(await (await fetch(origin+'/api/state/')).json()).data;
 const session={id:8002,name:'Community Kitchen',role:'ngo',email:'kitchen@example.test',approvalStatus:'Approved',canLogin:true};
 const request={id:81,ownerEmail:session.email,ngoName:session.name,title:'Kitchen essentials',status:'Open',priority:'Medium',deliveryCity:'Hyderabad',items:[{itemId:'rice',name:'Rice',unit:'kg',quantity:10,reserved:5,fulfilled:0,remaining:5}]};

@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import useAppData from "../lib/useAppData";
 import { refreshAppData } from "../lib/api";
 import { EmptyState, Badge, Notice } from "./ui";
@@ -20,7 +19,7 @@ export default function NgoDetails({ email }) {
       <div className="container section">
         <EmptyState title="Organization unavailable">
           Only approved organizations appear here.{" "}
-          <Link href="/ngos">Explore the directory →</Link>
+          <Link to="/ngos">Explore the directory →</Link>
         </EmptyState>
       </div>
     );
@@ -28,7 +27,7 @@ export default function NgoDetails({ email }) {
   return (
     <div className="container">
       <nav className="breadcrumbs">
-        <Link href="/ngos">NGO community</Link>
+        <Link to="/ngos">NGO community</Link>
         <span>/</span>
         <span>Organization profile</span>
       </nav>
@@ -49,7 +48,7 @@ export default function NgoDetails({ email }) {
         </div>
         <h2>Support their item needs</h2>
         <p>Browse current requests and offer useful items through your donor workspace.</p>
-        <Link className="btn btn-primary" href={session?.role === "donor" ? "/dashboard/donor/requirements" : "/donor/login"}>Browse item needs</Link>
+        <Link className="btn btn-primary" to={session?.role === "donor" ? "/dashboard/donor/requirements" : "/donor/login"}>Browse item needs</Link>
       </section>
     </div>
   );

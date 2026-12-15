@@ -15,7 +15,7 @@ API base: `/api/`. The frontend proxies this path to Django. Local Django addres
 | `DJANGO_SECRET_KEY` | Required when debug is disabled. Development creates an ignored local key file if omitted. |
 | `DJANGO_DB_PATH` | SQLite file; defaults to `db/db.sqlite3` under the project root. |
 | `DJANGO_ALLOWED_HOSTS` | Comma-separated allowed hosts; defaults to localhost and loopback addresses. |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated frontend origins; defaults to localhost and 127.0.0.1 on ports 3000 and 3001. |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | Comma-separated frontend origins; defaults to localhost and 127.0.0.1 on ports 5175, 3000 and 3001. |
 | `MAP_GEOCODER_URL` | Address search; defaults to Nominatim `/search`. |
 | `MAP_REVERSE_GEOCODER_URL` | Reverse lookup; defaults to Nominatim `/reverse`. |
 | `MAP_OVERPASS_URL` | Retained nearby-service endpoint provider; defaults to Overpass. |

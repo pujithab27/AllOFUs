@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import useAppData from "../lib/useAppData";
 import { canDonate } from "../lib/api";
@@ -148,7 +146,7 @@ export default function CauseExplorer() {
               <span>
                 Goal <strong>{money(campaign.need)}</strong>
               </span>
-              <Link href={`/campaigns/${campaign.id}?amount=${amount}#donate`}>
+              <Link to={`/campaigns/${campaign.id}?amount=${amount}#donate`}>
                 Explore this cause <Icon name="diagonal" size={16} />
               </Link>
             </div>

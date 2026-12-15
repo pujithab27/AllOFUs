@@ -1,4 +1,3 @@
-"use client";
 import Matches from "./Matches";
 import AvailableDonations from "./AvailableDonations";
 import { NotificationList } from "./Notifications";

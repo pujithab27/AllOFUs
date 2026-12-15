@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { money } from "../../lib/data";
 import { EmptyState, Status } from "../ui";
 export function DonationTable({ donations, data, role = "donor" }) {
@@ -7,7 +6,7 @@ export function DonationTable({ donations, data, role = "donor" }) {
     return (
       <EmptyState title="Every giving story has a first chapter">
         {role === "donor" ? (
-          <Link href="/campaigns" className="text-link">
+          <Link to="/campaigns" className="text-link">
             Find a cause to support →
           </Link>
         ) : (
@@ -49,7 +48,7 @@ export function DonationTable({ donations, data, role = "donor" }) {
               <td>{new Date(d.date).toLocaleDateString("en-IN")}</td>
               <td>
                 {role === "donor" ? (
-                  <Link href={`/donations/${d.id}`} className="table-link">
+                  <Link to={`/donations/${d.id}`} className="table-link">
                     View receipt
                   </Link>
                 ) : (
@@ -107,7 +106,7 @@ export function CampaignTable({ campaigns, onSubmitDraft }) {
                     Submit for review
                   </button>
                 ) : ["Active", "Completed"].includes(c.status) ? (
-                  <Link href={`/campaigns/${c.id}`} className="table-link">
+                  <Link to={`/campaigns/${c.id}`} className="table-link">
                     View campaign
                   </Link>
                 ) : (

@@ -1,5 +1,3 @@
-"use client";
-
 import { useId, useState } from "react";
 import Icon from "./Icon";
 export default function Input({

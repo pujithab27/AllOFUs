@@ -1,6 +1,6 @@
 import PublicLayout from "../../components/PublicLayout";
 import ContactForm from "../../components/ContactForm";
-import Link from "next/link";
+import { Link } from "react-router-dom";
 export const metadata = { title: "Contact us" };
 export default function Contact() {
   return (
@@ -31,7 +31,7 @@ export default function Contact() {
               </p>
               <Link
                 className="text-link"
-                href="/how-it-works"
+                to="/how-it-works"
                 style={{ marginTop: 20 }}
               >
                 Read the giving guide →

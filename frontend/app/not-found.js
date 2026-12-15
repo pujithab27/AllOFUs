@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import PublicLayout from "../components/PublicLayout";
 export default function NotFound() {
   return (
@@ -14,8 +14,8 @@ export default function NotFound() {
           The page you’re looking for isn’t here. There’s still plenty of good
           to discover.
         </p>
-        <Link href="/campaigns" className="btn btn-primary">
-          Explore campaigns →
+        <Link to="/ngos" className="btn btn-primary">
+          Explore NGOs →
         </Link>
       </section>
     </PublicLayout>

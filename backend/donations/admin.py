@@ -13,7 +13,7 @@ class AccountAdmin(UserAdmin):
         (None, {"fields": ("email", "password")}),
         ("Profile", {"fields": ("first_name", "last_name", "role", "phone", "address", "city", "state", "pincode", "interests")}),
         ("Permissions", {"fields": ("is_active", "is_staff", "is_superuser", "groups", "user_permissions")}),
-        ("Account review (use the Smart Donation System admin portal)", {"fields": ("approval_status", "approval_note", "reviewed_at", "reviewed_by", "access_version")}),
+        ("Account review (use the AllOFUs admin portal)", {"fields": ("approval_status", "approval_note", "reviewed_at", "reviewed_by", "access_version")}),
         ("Dates", {"fields": ("last_login", "date_joined", "terms_accepted_at")}),
     )
     add_fieldsets = ((None, {"classes": ("wide",), "fields": ("email", "password1", "password2", "role", "is_staff", "is_superuser")}),)

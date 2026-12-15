@@ -1,4 +1,4 @@
-/* Clear navigation and a focused opening for Smart Donation System. */
+/* Clear navigation and a focused opening for AllOFUs. */
 .allofus-header { position: sticky; top: 0; z-index: 100; background: #fffdf8; border-bottom: 1px solid #e5e9df; }
 .header-bar { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 30px; position: relative; }
 .header-bar .brand { font-size: 28px; flex-shrink: 0; letter-spacing: -1.2px; }

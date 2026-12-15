@@ -31,7 +31,7 @@ class MapThrottle(UserRateThrottle):
 
 
 def get_json(url, body=None):
-    request = Request(url, data=body, headers={'User-Agent': 'SmartDonationSystem/1.0 (local community donation app)', 'Accept': 'application/json', **({'Content-Type': 'application/x-www-form-urlencoded'} if body else {})})
+    request = Request(url, data=body, headers={'User-Agent': 'AllOFUs/1.0 (local community donation app)', 'Accept': 'application/json', **({'Content-Type': 'application/x-www-form-urlencoded'} if body else {})})
     try:
         with urlopen(request, timeout=9) as response:
             raw = response.read(2_000_001)

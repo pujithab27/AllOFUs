@@ -1,7 +1,6 @@
-"use client";
 import { Fragment, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Brand from "../Brand";
 import Icon from "../Icon";
 import { Notice } from "../ui";
@@ -61,7 +60,7 @@ const exchangePages = {
   profile: ["Your profile", "Manage your contact information and address."],
 };
 export default function DashboardShell({ role, section = "overview" }) {
-  const router = useRouter();
+  const navigate = useNavigate();
   const { data, session, ready, error } = useAppData();
   const [logoutError, setLogoutError] = useState("");
   const [signingOut, setSigningOut] = useState(false);
@@ -76,8 +75,8 @@ export default function DashboardShell({ role, section = "overview" }) {
   }, [navigationOpen]);
   useEffect(() => {
     if (ready && !error && !signingOut && (!menu || session?.role !== role))
-      router.replace(`/${menu ? role : "donor"}/login`);
-  }, [ready, session, role, router, menu, error, signingOut]);
+      navigate(`/${menu ? role : "donor"}/login`, { replace: true });
+  }, [ready, session, role, navigate, menu, error, signingOut]);
   useEffect(() => {
     if (!session || signingOut) return;
     const refresh = () => { if (document.visibilityState === "visible") refreshAppData(); };
@@ -107,7 +106,7 @@ export default function DashboardShell({ role, section = "overview" }) {
     return (
       <main className="container section">
         <h1>That workspace page isn’t here.</h1>
-        <Link href={`/dashboard/${role}`} className="btn btn-primary">
+        <Link to={`/dashboard/${role}`} className="btn btn-primary">
           Back to overview
         </Link>
       </main>
@@ -118,7 +117,7 @@ export default function DashboardShell({ role, section = "overview" }) {
     setLogoutError("");
     try {
       await clearSession();
-      router.replace("/", { scroll: false });
+      navigate("/", { replace: true });
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     } catch (err) {
       setLogoutError(err.message);
@@ -141,7 +140,7 @@ export default function DashboardShell({ role, section = "overview" }) {
               <Fragment key={key}>
               {navigationGroups[role]?.[key] && <span className="workspace-nav-group">{navigationGroups[role][key]}</span>}
               <Link
-                href={`/dashboard/${role}${key === "overview" ? "" : "/" + key}`}
+                to={`/dashboard/${role}${key === "overview" ? "" : "/" + key}`}
                 className={section === key ? "active" : ""}
                 aria-current={section === key ? "page" : undefined}
                 onClick={() => setNavigationOpen(false)}
@@ -154,9 +153,9 @@ export default function DashboardShell({ role, section = "overview" }) {
               </Fragment>
             ))}
           </nav>
-          {role !== "admin" && <Link href="/how-it-works" className="workspace-help"><Icon name="book" size={18}/><span>How giving works</span><Icon name="diagonal" size={14}/></Link>}
+          {role !== "admin" && <Link to="/how-it-works" className="workspace-help"><Icon name="book" size={18}/><span>How giving works</span><Icon name="diagonal" size={14}/></Link>}
           {role === "admin" && (
-            <Link href="/" className="workspace-home">
+            <Link to="/" className="workspace-home">
               <Icon name="diagonal" size={16} />
               Back to the community
             </Link>
@@ -198,7 +197,7 @@ export default function DashboardShell({ role, section = "overview" }) {
             {role !== "admin" && <WorkspaceSearch role={role} pages={menu}/>}
             {role === "admin" && <span className="badge badge-green">COMMUNITY OPERATIONS</span>}
             {role !== "admin" && <Notifications data={data} />}
-            {role !== "admin" && <Link className="workspace-profile-link" href={`/dashboard/${role}/profile`} aria-label="Open your profile"><span>{session.name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]).join("")}</span></Link>}
+            {role !== "admin" && <Link className="workspace-profile-link" to={`/dashboard/${role}/profile`} aria-label="Open your profile"><span>{session.name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]).join("")}</span></Link>}
           </div>
         </div>
         <header className="dash-header">
@@ -210,7 +209,7 @@ export default function DashboardShell({ role, section = "overview" }) {
                 ? "Your donations, community needs, and what to do next."
                 : role === "ngo"
                   ? "Keep your requests clear, your donors connected, and your deliveries on track."
-                  : section === "overview" ? "A thoughtful overview of the people joining Smart Donation System." : "Manage accounts and follow item donations from offer to receipt.")}
+                  : section === "overview" ? "A thoughtful overview of the people joining AllOFUs." : "Manage accounts and follow item donations from offer to receipt.")}
             </p>
           </div>
         </header>
